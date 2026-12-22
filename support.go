@@ -28,6 +28,7 @@ type SupportCheckerValueWriter struct {
 
 // SupportWriter is a [ValueWriter] that selects a [ValueWriter] based on the [reflect.Type] of the [reflect.Value].
 // It selects the first [SupportChecker] that supports the [reflect.Type].
+// The selected [ValueWriter] is cached per type, so the [SupportWriter] must be fully configured before printing values.
 //
 // It should be created with [NewSupportWriter].
 type SupportWriter struct {

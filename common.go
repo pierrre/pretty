@@ -22,6 +22,9 @@ func init() {
 //
 // Any [ValueWriter] can be configured, and can be set to nil in order to disable it.
 //
+// It must be fully configured before printing values.
+// [SupportWriter] caches the [ValueWriter] selected for each type, so a change made after a type has been printed does not take effect for that type.
+//
 // It should be created with [NewCommonWriter].
 type CommonWriter struct {
 	UnwrapInterface  *UnwrapInterfaceWriter
