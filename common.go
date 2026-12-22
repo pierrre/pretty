@@ -241,6 +241,16 @@ func (vw *CommonWriter) writeValue(st *State, v reflect.Value) bool {
 //
 //nolint:gocyclo // We need to call all [SupportChecker].
 func (vw *CommonWriter) Supports(typ reflect.Type) ValueWriter {
+	if len(vw.ByType) != 0 {
+		if w := vw.ByType.Supports(typ); w != nil {
+			return w
+		}
+	}
+	if len(vw.ValueWriters) != 0 {
+		if w := vw.ValueWriters.Supports(typ); w != nil {
+			return w
+		}
+	}
 	if w := callSupportCheckerPointer(vw.Time, typ); w != nil {
 		return w
 	}
