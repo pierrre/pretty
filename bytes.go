@@ -207,6 +207,8 @@ func getHexDumperPoolEntry(w io.Writer) *hexDumperPoolEntry {
 }
 
 func releaseHexDumperPoolEntry(e *hexDumperPoolEntry) {
+	// The pooled dumper state is reset by copying the unused twin created with the same writer wrapper.
+	// shortcut: relies on hex.Dumper returning a pointer to a plain copyable struct, drop this pool if encoding/hex changes that.
 	v1 := reflect.ValueOf(e.dumper).Elem()
 	v2 := reflect.ValueOf(e.original).Elem()
 	v1.Set(v2)
