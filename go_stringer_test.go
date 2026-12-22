@@ -22,6 +22,10 @@ func init() {
 			Value: binary.LittleEndian,
 		},
 		{
+			Name:  "Panic",
+			Value: &testGoStringer{panic: true},
+		},
+		{
 			Name:  "SupportDisabled",
 			Value: binary.LittleEndian,
 			ConfigureWriter: func(vw *CommonWriter) {
@@ -37,4 +41,16 @@ func init() {
 			IgnoreBenchmark: true,
 		},
 	})
+}
+
+type testGoStringer struct {
+	s     string
+	panic bool
+}
+
+func (gsr *testGoStringer) GoString() string {
+	if gsr.panic {
+		panic("panic")
+	}
+	return gsr.s
 }

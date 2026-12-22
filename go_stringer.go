@@ -12,6 +12,8 @@ var goStringerImplementsCache = reflectutil.NewImplementsCacheFor[fmt.GoStringer
 
 // GoStringerWriter is a [ValueWriter] that handles [fmt.GoStringer].
 //
+// If [fmt.GoStringer.GoString] panics, [GoStringerWriter.WriteValue] returns false.
+//
 // It should be created with [NewGoStringerWriter].
 type GoStringerWriter struct{}
 
@@ -30,7 +32,17 @@ func (vw *GoStringerWriter) WriteValue(st *State, v reflect.Value) bool {
 	if !ok {
 		return false
 	}
-	s := gsr.GoString()
+	s, ok := func() (_ string, ok bool) {
+		defer func() {
+			if !ok {
+				_ = recover()
+			}
+		}()
+		return gsr.GoString(), true
+	}()
+	if !ok {
+		return false
+	}
 	writeArrowWrappedString(st, "GoString() ")
 	st.Writer.AppendString(s)
 	return true
