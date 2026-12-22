@@ -20,6 +20,8 @@ func WriteErr(w io.Writer, vi any) error {
 }
 
 // String returns the value as a string with [DefaultPrinter].
+//
+// It panics if the [ValueWriter] panics.
 func String(vi any) string {
 	return DefaultPrinter.Load().String(vi)
 }
@@ -96,6 +98,8 @@ func (p *Printer) writeTo(w io.Writer, vi any) error {
 }
 
 // String returns the value as a string.
+//
+// It panics if the [ValueWriter] panics.
 func (p *Printer) String(vi any) string {
 	st := newState(p.Indent)
 	defer st.release()
@@ -126,7 +130,7 @@ type formatter struct {
 
 // Format implements [fmt.Formatter].
 //
-// It writes the value to the [fmt.State].
+// It writes the value to the [fmt.State], regardless of the verb and flags.
 // Errors (including recovered panics from [Printer.WriteErr]) are discarded, as [fmt.Formatter.Format] has no error return.
 func (ft *formatter) Format(f fmt.State, verb rune) {
 	_ = ft.printer.WriteErr(f, ft.value)

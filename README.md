@@ -7,7 +7,7 @@ Go pretty print library.
 ## Features
 
 - [Pretty print value](https://pkg.go.dev/github.com/pierrre/pretty#example-package)
-- [String](https://pkg.go.dev/github.com/pierrre/pretty#String) / [Write](https://pkg.go.dev/github.com/pierrre/pretty#Write) / [Formatter](https://pkg.go.dev/github.com/pierrre/pretty#Formatter)
+- [String](https://pkg.go.dev/github.com/pierrre/pretty#String) / [Write](https://pkg.go.dev/github.com/pierrre/pretty#Write) / [WriteErr](https://pkg.go.dev/github.com/pierrre/pretty#WriteErr) / [Formatter](https://pkg.go.dev/github.com/pierrre/pretty#Formatter)
 - [Configuration](https://pkg.go.dev/github.com/pierrre/pretty#CommonWriter):
   - [Indentation](https://pkg.go.dev/github.com/pierrre/pretty#Printer.Indent)
   - [Max depth](https://pkg.go.dev/github.com/pierrre/pretty#MaxDepthWriter)
